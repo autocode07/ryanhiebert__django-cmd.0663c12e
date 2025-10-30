@@ -16,8 +16,6 @@ def main():
     if "DJANGO_SETTINGS_MODULE" not in os.environ:
         # Try loading configuration from pyproject.toml first
         try:
-            with open("pyproject.toml", "rb") as f:
-                config = tomllib.load(f)
             settings_module = config["tool"]["django"]["settings_module"]
             os.environ.setdefault("DJANGO_SETTINGS_MODULE", settings_module)
             sys.path.insert(0, "")
