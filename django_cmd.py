@@ -24,13 +24,4 @@ def main():
         except (FileNotFoundError, KeyError):
             pass  # No pyproject.toml or no settings_module configured
 
-    if "DJANGO_SETTINGS_MODULE" not in os.environ:
-        # Try loading configuration from setup.cfg next
-        parser = configparser.RawConfigParser()
-        parser.read("setup.cfg")
-        if parser.has_option("django", "settings_module"):
-            settings_module = parser.get("django", "settings_module")
-            os.environ.setdefault("DJANGO_SETTINGS_MODULE", settings_module)
-            sys.path.insert(0, "")
-
     execute_from_command_line(sys.argv)
